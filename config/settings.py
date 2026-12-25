@@ -28,8 +28,14 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
 
 # ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 
-_raw_hosts = os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
-ALLOWED_HOSTS = [h.strip() for h in _raw_hosts.split(",") if h.strip()]
+ALLOWED_HOSTS = [
+    h.strip()
+    for h in os.environ.get(
+        "DJANGO_ALLOWED_HOSTS",
+        "prince-dubey-port.vercel.app,.vercel.app,localhost,127.0.0.1",
+    ).split(",")
+    if h.strip()
+]
 
 vercel_url = os.environ.get("VERCEL_URL", "").strip()
 if vercel_url and vercel_url not in ALLOWED_HOSTS:
