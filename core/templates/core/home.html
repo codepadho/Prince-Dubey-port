@@ -1,0 +1,140 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ p.name }} | {{ p.role }} ({{ p.stack_line }})</title>
+  <meta name="description" content="{{ p.headline }}">
+  <meta property="og:title" content="{{ p.name }} | {{ p.role }}">
+  <meta property="og:description" content="{{ p.headline }}">
+  <meta property="og:type" content="profile">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="#top">{{ p.name }}</a>
+      <nav aria-label="Sections">
+        <a href="#work">/work</a>
+        <a href="#stack">/stack</a>
+        <a href="#experience">/experience</a>
+        <a href="#skills">/skills</a>
+        <a href="#contact">/contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div class="hero-copy">
+        <h1>{{ p.headline }}</h1>
+        <p class="lede">{{ p.summary }}</p>
+        <div class="actions">
+          <a class="btn primary" href="{% static 'core/Prince_Dubey_Resume.pdf' %}" download>Download resume</a>
+          <a class="btn" href="mailto:{{ p.email }}">Email me</a>
+          <a class="btn" href="{{ p.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <figure class="api" aria-label="Profile summary shown as an API response">
+        <figcaption><span class="verb">GET</span> /api/v1/profile <span class="status">200 OK</span></figcaption>
+<pre><code><span class="h">Content-Type: application/json
+X-Cache: HIT
+Allow: GET, HEAD, OPTIONS</span>
+
+{
+  <span class="k">"name"</span>: <span class="s">"{{ card.name }}"</span>,
+  <span class="k">"role"</span>: <span class="s">"{{ card.role }}"</span>,
+  <span class="k">"experience_years"</span>: <span class="s">"{{ card.experience_years }}"</span>,
+  <span class="k">"location"</span>: <span class="s">"{{ card.location }}"</span>,
+  <span class="k">"core_stack"</span>: [{% for x in card.core_stack %}<span class="s">"{{ x }}"</span>{% if not forloop.last %}, {% endif %}{% endfor %}],
+  <span class="k">"infra"</span>: [{% for x in card.infra %}<span class="s">"{{ x }}"</span>{% if not forloop.last %}, {% endif %}{% endfor %}],
+  <span class="k">"currently"</span>: <span class="s">"{{ card.currently }}"</span>,
+  <span class="k">"open_to_work"</span>: <span class="b">{% if card.open_to_work %}true{% else %}false{% endif %}</span>
+}</code></pre>
+      </figure>
+    </section>
+
+    <section class="wrap block" id="work" aria-labelledby="work-h">
+      <h2 id="work-h">Selected work</h2>
+      <p class="sub">Delivered on government and enterprise projects. Figures marked "estimated" are approximate.</p>
+      <div class="work-list">
+        {% for h in highlights %}
+        <article class="work-item">
+          <h3>{{ h.title }}</h3>
+          <p>{{ h.text }}</p>
+          <p class="tag">{{ h.tag }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="wrap block" id="stack" aria-labelledby="stack-h">
+      <h2 id="stack-h">How a request moves through my stack</h2>
+      <p class="sub">The setup I work in day to day, from the edge to the database.</p>
+      <ol class="flow">
+        {% for s in flow %}
+        <li class="step"><span class="step-name">{{ s.name }}</span><span class="step-role">{{ s.role }}</span></li>
+        {% endfor %}
+      </ol>
+      <p class="async">{{ flow_async }}</p>
+    </section>
+
+    <section class="wrap block" id="experience" aria-labelledby="exp-h">
+      <h2 id="exp-h">Experience</h2>
+      <ol class="timeline">
+        {% for e in experience %}
+        <li>
+          <div class="when">{{ e.period }}</div>
+          <div class="what">
+            <h3>{{ e.role }}, {{ e.company }}</h3>
+            {% if e.note %}<p class="note">{{ e.note }}</p>{% endif %}
+            <ul>
+              {% for pt in e.points %}<li>{{ pt }}</li>{% endfor %}
+            </ul>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+
+    <section class="wrap block" id="skills" aria-labelledby="skills-h">
+      <h2 id="skills-h">Skills</h2>
+      <dl class="skills">
+        {% for group, items in skills %}
+        <div class="skill-row">
+          <dt>{{ group }}</dt>
+          <dd>{% for i in items %}<span class="chip">{{ i }}</span>{% endfor %}</dd>
+        </div>
+        {% endfor %}
+      </dl>
+
+      <h3 class="edu-h">Education</h3>
+      <ul class="edu">
+        {% for ed in education %}
+        <li><strong>{{ ed.degree }}</strong>, {{ ed.school }}{% if ed.period %} ({{ ed.period }}){% endif %}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="wrap block contact" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h">Let's talk about a backend role</h2>
+      <p class="sub">Email is the fastest way to reach me.</p>
+      <p class="contact-links">
+        <a href="mailto:{{ p.email }}">{{ p.email }}</a>
+        {% if p.show_phone %}<a href="tel:{{ p.phone }}">{{ p.phone }}</a>{% endif %}
+        <a href="{{ p.linkedin }}" target="_blank" rel="noopener">LinkedIn profile</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>{{ p.name }}, {{ p.location }}</p>
+  </footer>
+</body>
+</html>
