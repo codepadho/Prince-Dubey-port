@@ -101,8 +101,8 @@
     </section>
 
     <section class="wrap block reveal" id="stack" aria-labelledby="stack-h">
-      <h2 id="stack-h">How a request moves through my stack</h2>
-      <p class="sub">The setup I work in day to day, from the edge to the database.</p>
+      <h2 id="stack-h">How my backend architecture works</h2>
+      <p class="sub">The flow behind the systems I build — from incoming API requests and transactional database operations to background processing, data synchronisation and analytical reporting.</p>
       <ol class="flow">
         {% for s in flow %}
         <li class="step" style="--i:{{ forloop.counter0 }}"><span class="step-name">{{ s.name }}</span><span class="step-role">{{ s.role }}</span></li>
