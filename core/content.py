@@ -7,7 +7,7 @@ PROFILE = {
     "location": "New Delhi, India",
     "email": "Dubeyprince531@gmail.com",
     "phone": "+91-9717320562",
-    "show_phone": False,
+    "show_phone": True,
     "linkedin": "https://linkedin.com/in/prince-dubey-dev",
     "years": "4+",
     "headline": (
