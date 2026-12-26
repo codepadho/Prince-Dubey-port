@@ -59,7 +59,7 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-
 .headline { font: 500 clamp(1.2rem, 2.2vw, 1.5rem)/1.35 var(--head); margin: 1.6rem 0 .9rem; max-width: 30ch; }
 .lede { color: var(--muted); max-width: 52ch; margin: 0 0 1.8rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .7rem; }
-.btn { display: inline-block; padding: .7rem 1.2rem; border: 1.5px solid var(--ink); border-radius: 6px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .98rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.2rem; border: 1.5px solid var(--ink); border-radius: 6px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .98rem; }
 .btn:hover { background: var(--accent-soft); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
@@ -109,6 +109,7 @@ h3 { font: 600 1.1rem/1.35 var(--head); margin: 0 0 .35rem; }
 .edu-h { margin-top: 2.6rem; }
 .edu { padding-left: 1.1rem; margin: .4rem 0 0; }
 
+.contact-links a { display: inline-flex; align-items: center; gap: .6rem; }
 .contact-links { display: flex; flex-wrap: wrap; gap: 1rem 2rem; font-size: 1.15rem; font-weight: 500; margin: 0; }
 .foot { padding: 2rem 0 3rem; color: var(--muted); border-top: 1px solid var(--line); font-size: .93rem; }
 .foot p { margin: 0; }
@@ -213,3 +214,6 @@ main { overflow-x: clip; }
   .stat.r { right: 0; top: 62%; }
 }
 @media (prefers-reduced-motion: reduce) { .js .api .ln { opacity: 1; transform: none; } }
+
+.ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.contact-links .ico { width: 22px; height: 22px; }

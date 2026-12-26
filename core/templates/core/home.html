@@ -44,9 +44,9 @@
           </button>
         </div>
         <div class="actions">
-          <a class="btn primary" href="{% static 'core/Prince_Dubey_Resume.pdf' %}" download>Download resume</a>
-          <a class="btn" href="mailto:{{ p.email }}">Email me</a>
-          <a class="btn" href="{{ p.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn primary" href="{% static 'core/Prince_Dubey_Resume.pdf' %}" download><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download resume</a>
+          <a class="btn" href="mailto:{{ p.email }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Email me</a>
+          <a class="btn" href="{{ p.linkedin }}" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
         </div>
       </div>
 
@@ -152,9 +152,10 @@
       <h2 id="contact-h">Let's talk about a backend role</h2>
       <p class="sub">Email is the fastest way to reach me.</p>
       <p class="contact-links">
-        <a href="mailto:{{ p.email }}">{{ p.email }}</a>
-        {% if p.show_phone %}<a href="tel:{{ p.phone }}">{{ p.phone }}</a>{% endif %}
-        <a href="{{ p.linkedin }}" target="_blank" rel="noopener">LinkedIn profile</a>
+        <a href="{% static 'core/Prince_Dubey_Resume.pdf' %}" download><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download resume</a>
+        <a href="mailto:{{ p.email }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>{{ p.email }}</a>
+        {% if p.show_phone %}<a href="tel:+91{{ p.phone }}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>+91 {{ p.phone }}</a>{% endif %}
+        <a href="{{ p.linkedin }}" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn profile</a>
       </p>
     </section>
   </main>
