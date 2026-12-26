@@ -1,5 +1,6 @@
 PROFILE = {
     "name": "Prince Kumar Dubey",
+    "display_name": "Prince Dubey",
     "role": "Backend Developer",
     "stack_line": "Python / Django",
     "location": "New Delhi, India",
@@ -123,3 +124,19 @@ FLOW = [
     {"name": "PostgreSQL", "role": "Source of truth with tuned queries"},
 ]
 FLOW_ASYNC = "Background work and event streams go through Celery workers and Apache Kafka."
+
+ROLES = ["Python Developer", "Django & DRF Engineer", "REST API Builder", "Query Optimiser"]
+
+ABOUT_FULL = (
+    "Backend developer with 4+ years of experience building and maintaining web applications "
+    "and REST APIs. I have shipped high-availability platforms for government and enterprise "
+    "clients, and I own projects from design through deployment. Day to day I work with Django "
+    "and Django REST Framework, tune PostgreSQL queries, add Redis caching and containerise "
+    "services with Docker. I also work with Celery and Apache Kafka, and I am comfortable "
+    "gathering requirements directly from stakeholders and turning them into releases."
+)
+
+STATS = [
+    {"num": "4+", "label": "Years of backend experience", "side": "l"},
+    {"num": "99%+", "label": "Uptime on high-traffic government apps", "side": "r"},
+]

@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>document.documentElement.className += " js";</script>
   <link rel="stylesheet" href="{% static 'core/style.css' %}">
 </head>
 <body>
@@ -32,8 +33,16 @@
   <main id="main">
     <section class="hero wrap" id="top">
       <div class="hero-copy">
-        <h1>{{ p.headline }}</h1>
-        <p class="lede">{{ p.summary }}</p>
+        <h1 aria-label="{{ p.display_name }}">{% for word in name_words %}<span class="word w{{ forloop.counter }}" aria-hidden="true">{% for ch, i in word %}<span class="ch" style="--i:{{ i }}">{{ ch }}</span>{% endfor %}</span> {% endfor %}</h1>
+        <p class="role"><span id="typed">{{ roles.0 }}</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="headline">{{ p.headline }}</p>
+        <div class="about">
+          <p class="lede about-text" id="about-text">{{ about_full }}</p>
+          <button class="more" type="button" aria-expanded="false" aria-controls="about-text" hidden>
+            <span class="more-label">Read more</span>
+            <svg class="chev" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
         <div class="actions">
           <a class="btn primary" href="{% static 'core/Prince_Dubey_Resume.pdf' %}" download>Download resume</a>
           <a class="btn" href="mailto:{{ p.email }}">Email me</a>
@@ -41,31 +50,48 @@
         </div>
       </div>
 
+      <div class="portrait">
+        <span class="dots" aria-hidden="true"></span>
+        <span class="ring" aria-hidden="true"></span>
+        <span class="disc" aria-hidden="true"></span>
+        {% if photo %}<img class="me" src="{% static photo %}" alt="{{ p.display_name }}" width="640" height="832">{% else %}<span class="me-ph" aria-hidden="true">{{ initials }}</span>{% endif %}
+        {% for s in stats %}
+        <div class="stat {{ s.side }}"><b>{{ s.num }}</b><span>{{ s.label }}</span></div>
+        {% endfor %}
+        <div class="pill"><i class="live-dot" aria-hidden="true"></i>Open to work</div>
+      </div>
+    </section>
+
+    <section class="wrap block reveal" id="api" aria-labelledby="api-h">
+      <h2 id="api-h">My profile, as an API</h2>
+      <p class="sub">The same details, shaped like a response from the APIs I build.</p>
       <figure class="api" aria-label="Profile summary shown as an API response">
         <figcaption><span class="verb">GET</span> /api/v1/profile <span class="status">200 OK</span></figcaption>
-<pre><code><span class="h">Content-Type: application/json
-X-Cache: HIT
-Allow: GET, HEAD, OPTIONS</span>
-
-{
-  <span class="k">"name"</span>: <span class="s">"{{ card.name }}"</span>,
-  <span class="k">"role"</span>: <span class="s">"{{ card.role }}"</span>,
-  <span class="k">"experience_years"</span>: <span class="s">"{{ card.experience_years }}"</span>,
-  <span class="k">"location"</span>: <span class="s">"{{ card.location }}"</span>,
-  <span class="k">"core_stack"</span>: [{% for x in card.core_stack %}<span class="s">"{{ x }}"</span>{% if not forloop.last %}, {% endif %}{% endfor %}],
-  <span class="k">"infra"</span>: [{% for x in card.infra %}<span class="s">"{{ x }}"</span>{% if not forloop.last %}, {% endif %}{% endfor %}],
-  <span class="k">"currently"</span>: <span class="s">"{{ card.currently }}"</span>,
-  <span class="k">"open_to_work"</span>: <span class="b">{% if card.open_to_work %}true{% else %}false{% endif %}</span>
-}</code></pre>
+        <div class="code">
+          <div class="ln h" style="--n:0">Content-Type: application/json</div>
+          <div class="ln h" style="--n:1">X-Cache: HIT</div>
+          <div class="ln h" style="--n:2">Allow: GET, HEAD, OPTIONS</div>
+          <div class="ln gap" style="--n:3"></div>
+          <div class="ln" style="--n:4">{</div>
+          <div class="ln" style="--n:5">  <span class="k">"name"</span>: <span class="s">"{{ card.name }}"</span>,</div>
+          <div class="ln" style="--n:6">  <span class="k">"role"</span>: <span class="s">"{{ card.role }}"</span>,</div>
+          <div class="ln" style="--n:7">  <span class="k">"experience_years"</span>: <span class="s">"{{ card.experience_years }}"</span>,</div>
+          <div class="ln" style="--n:8">  <span class="k">"location"</span>: <span class="s">"{{ card.location }}"</span>,</div>
+          <div class="ln" style="--n:9">  <span class="k">"core_stack"</span>: [{% for x in card.core_stack %}<span class="s">"{{ x }}"</span>{% if not forloop.last %}, {% endif %}{% endfor %}],</div>
+          <div class="ln" style="--n:10">  <span class="k">"infra"</span>: [{% for x in card.infra %}<span class="s">"{{ x }}"</span>{% if not forloop.last %}, {% endif %}{% endfor %}],</div>
+          <div class="ln" style="--n:11">  <span class="k">"currently"</span>: <span class="s">"{{ card.currently }}"</span>,</div>
+          <div class="ln" style="--n:12">  <span class="k">"open_to_work"</span>: <span class="b">{% if card.open_to_work %}true{% else %}false{% endif %}</span></div>
+          <div class="ln" style="--n:13">}<span class="caret" aria-hidden="true"></span></div>
+        </div>
       </figure>
     </section>
 
-    <section class="wrap block" id="work" aria-labelledby="work-h">
+    <section class="wrap block reveal" id="work" aria-labelledby="work-h">
       <h2 id="work-h">Selected work</h2>
       <p class="sub">Delivered on government and enterprise projects. Figures marked "estimated" are approximate.</p>
       <div class="work-list">
         {% for h in highlights %}
-        <article class="work-item">
+        <article class="work-item reveal" style="--d:{{ forloop.counter0|add:0 }}00ms">
           <h3>{{ h.title }}</h3>
           <p>{{ h.text }}</p>
           <p class="tag">{{ h.tag }}</p>
@@ -74,22 +100,22 @@ Allow: GET, HEAD, OPTIONS</span>
       </div>
     </section>
 
-    <section class="wrap block" id="stack" aria-labelledby="stack-h">
+    <section class="wrap block reveal" id="stack" aria-labelledby="stack-h">
       <h2 id="stack-h">How a request moves through my stack</h2>
       <p class="sub">The setup I work in day to day, from the edge to the database.</p>
       <ol class="flow">
         {% for s in flow %}
-        <li class="step"><span class="step-name">{{ s.name }}</span><span class="step-role">{{ s.role }}</span></li>
+        <li class="step" style="--i:{{ forloop.counter0 }}"><span class="step-name">{{ s.name }}</span><span class="step-role">{{ s.role }}</span></li>
         {% endfor %}
       </ol>
       <p class="async">{{ flow_async }}</p>
     </section>
 
-    <section class="wrap block" id="experience" aria-labelledby="exp-h">
+    <section class="wrap block reveal" id="experience" aria-labelledby="exp-h">
       <h2 id="exp-h">Experience</h2>
       <ol class="timeline">
         {% for e in experience %}
-        <li>
+        <li class="reveal">
           <div class="when">{{ e.period }}</div>
           <div class="what">
             <h3>{{ e.role }}, {{ e.company }}</h3>
@@ -103,11 +129,11 @@ Allow: GET, HEAD, OPTIONS</span>
       </ol>
     </section>
 
-    <section class="wrap block" id="skills" aria-labelledby="skills-h">
+    <section class="wrap block reveal" id="skills" aria-labelledby="skills-h">
       <h2 id="skills-h">Skills</h2>
       <dl class="skills">
         {% for group, items in skills %}
-        <div class="skill-row">
+        <div class="skill-row reveal">
           <dt>{{ group }}</dt>
           <dd>{% for i in items %}<span class="chip">{{ i }}</span>{% endfor %}</dd>
         </div>
@@ -136,5 +162,55 @@ Allow: GET, HEAD, OPTIONS</span>
   <footer class="wrap foot">
     <p>{{ p.name }}, {{ p.location }}</p>
   </footer>
+  {{ roles|json_script:"roles-data" }}
+  <script>
+  (function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // scroll reveal
+    var items = document.querySelectorAll(".reveal, .api");
+    if (reduce || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("in"); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(function (el) { io.observe(el); });
+    }
+
+    // read more / read less
+    var txt = document.getElementById("about-text"), btn = document.querySelector(".more");
+    if (txt && btn) {
+      var label = btn.querySelector(".more-label");
+      function overflowing() { return txt.scrollHeight > txt.clientHeight + 2; }
+      if (overflowing()) btn.hidden = false;
+      window.addEventListener("resize", function () { if (!txt.classList.contains("open")) btn.hidden = !overflowing(); });
+      btn.addEventListener("click", function () {
+        var open = txt.classList.toggle("open");
+        btn.setAttribute("aria-expanded", open);
+        btn.classList.toggle("is-open", open);
+        label.textContent = open ? "Read less" : "Read more";
+      });
+    }
+
+    // typing roles
+    var el = document.getElementById("typed");
+    var roles = JSON.parse(document.getElementById("roles-data").textContent);
+    if (!el || reduce || roles.length < 2) return;
+    var r = 0, n = roles[0].length, del = false;
+    function tick() {
+      var word = roles[r];
+      el.textContent = word.slice(0, n);
+      var wait = del ? 35 : 80;
+      if (!del && n === word.length) { del = true; wait = 1600; }
+      else if (del && n === 0) { del = false; r = (r + 1) % roles.length; wait = 350; }
+      else { n += del ? -1 : 1; }
+      setTimeout(tick, wait);
+    }
+    setTimeout(tick, 1800);
+  })();
+  </script>
 </body>
 </html>
