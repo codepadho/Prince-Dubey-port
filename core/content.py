@@ -94,7 +94,7 @@ EXPERIENCE = [
             "Optimised complex database queries, ORM operations and indexing to improve API response times and reporting performance.",
             "Implemented Redis caching and Celery background processing for asynchronous tasks and data synchronisation.",
             "Worked with MySQL transactional databases and denormalized read databases to support dashboard analytics and reporting.",
-            "Integrated external cybersecurity services including VirusTotal, Shodan, SecurityTrails, URLScan, WHOIS and AbuseIPDB.",
+            # "Integrated external cybersecurity services including VirusTotal, Shodan, SecurityTrails, URLScan, WHOIS and AbuseIPDB.",
             "Handled production debugging, performance optimisation, API improvements and deployment activities.",
         ],
     },
@@ -192,14 +192,6 @@ SKILLS = [
         "Debugging & Performance Profiling",
     ]),
 
-    ("Third-Party Integrations", [
-        "VirusTotal",
-        "Shodan",
-        "SecurityTrails",
-        "URLScan",
-        "WHOIS",
-        "AbuseIPDB",
-    ]),
 ]
 
 
